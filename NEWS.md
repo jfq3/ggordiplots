@@ -1,3 +1,6 @@
+# ggordiplots 0.4.5
+* Fixes issue where ord_labels gives wrong percentages when the ordination returns only some of the axes.
+
 # ggordiplots 0.4.4
 * Enabled plotting factors to gg_envfit
 
