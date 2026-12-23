@@ -29,7 +29,11 @@ ord_labels <-
         }
       }
       else {
-        ev.pc <- round(100*(ev/sum(ev)), 2)
+        sumev <- attr(ev, "sumev")
+        if (is.null(sumev) || length(sumev) != 1 || is.na(sumev)) {
+          sumev <- sum(ev)
+        }
+        ev.pc <- round(100*(ev/sumev), 2)
         axis.names <- names(ev)
         if (is.null(axis.names)) {
           for ( i in 1:length(ev.pc)) {
