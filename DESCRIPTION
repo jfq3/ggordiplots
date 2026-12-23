@@ -22,7 +22,8 @@ Suggests: formatR,
 	permute,
 	lattice,
   knitr,
-  rmarkdown
+  rmarkdown,
+  testthat
 VignetteBuilder: knitr
 URL: https://github.com/jfq3/ggordiplots
 BugReports: https://github.com/jfq3/ggordiplots/issues
