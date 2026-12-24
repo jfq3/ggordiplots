@@ -44,8 +44,10 @@ gg_ordiplot <- function(ord, groups, scaling = 1, choices = c(1,2), kind = c("sd
   df_ord <- data.frame(x=df_ord[ , 1], y=df_ord[ , 2], Group=groups)
 
   # Get ellipse centers to annotate.
-  df_mean.ord <- aggregate(df_ord[,1:2], by=list(df_ord$Group),mean)
-  colnames(df_mean.ord) <- c("Group", "x", "y")
+  w <- if (is.atomic(ord)) attr(ord, "weights") else stats::weights(ord, display = "sites")
+  if (length(w) <= 1) w <- rep(1, nrow(df_ord))
+  sums <- aggregate(cbind(df_ord[,1:2] * w, w = w), by=list(df_ord$Group), sum)
+  df_mean.ord <- data.frame(Group = sums[[1]], x = sums$x / sums$w, y = sums$y / sums$w)
   df_mean.ord <- df_mean.ord[df_mean.ord$Group %in% show.groups, ]
 
   # Get parameters from the ordiellipse function.
