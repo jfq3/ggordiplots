@@ -43,7 +43,8 @@ gg_ordisurf <- function(ord, env.var, groups=NA, choices=c(1,2), var.label="Leve
   groups <- as.factor(groups)
 
   # Extract ordisurf data for plotting
-  ordi <- vegan::ordisurf(ord ~ env.var, family = family, plot=FALSE) # creates the ordisurf object
+  ordi <- vegan::ordisurf(ord ~ env.var, family = family,
+                          choices = choices, plot=FALSE) # creates the ordisurf object
   ordi.grid <- ordi$grid # extracts the ordisurf object
   ordi.data <- expand.grid(x = ordi.grid$x, y = ordi.grid$y) # get x and y
   ordi.data$z <- as.vector(ordi.grid$z) # unravel the matrix for the z scores
