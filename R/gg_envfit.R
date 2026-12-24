@@ -69,7 +69,8 @@ gg_envfit <- function(ord, env, groups=NA, scaling = 1, choices=c(1,2),
     colnames(df_ord) <- c("Group", "x", "y")
   }
   # Fit environmental variables to the ordination as the object fit
-  fit <- vegan::envfit(ord, env, choices = choices, perm = perm)
+  fit <- vegan::envfit(ord, env, choices = choices, perm = perm,
+                       scaling = scaling)
 
   # If there are factor or character vectors in env, make a dataframe
   # for adding their labels to the plot.
