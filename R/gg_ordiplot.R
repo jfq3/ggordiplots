@@ -35,7 +35,7 @@ gg_ordiplot <- function(ord, groups, scaling = 1, choices = c(1,2), kind = c("sd
   x <- y <- cntr.x <- cntr.y <- Group <- NULL
   groups <- as.factor(groups)
   if (show.groups[1]=="all") {
-    show.groups <- as.vector(levels(groups))
+    show.groups <- levels(droplevels(groups))
   }
 
   # Get site coordinates to plot.
