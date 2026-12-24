@@ -84,16 +84,21 @@ gg_envfit <- function(ord, env, groups=NA, scaling = 1, choices=c(1,2),
 
   # If numeric values for the fit are not significant, abort.
   # Else create a dataframe for plotting arrows.
-  if (min(fit$vectors$pvals) > alpha) {
+  has_arrows <- any(fit$vectors$pvals <= alpha)
+  has_factors <- show_factors && any(fit$factors$pvals <= alpha)
+  df_arrows <- NULL
+  if (!has_arrows && !has_factors) {
     print(paste("No variable significant at alpha <=", as.character(alpha), sep = " "))
   } else {
-    df_arrows <- as.data.frame(scores(fit, "vectors"))
-    mult <- scale_arrow(df_arrows, df_ord[ , c("x", "y")])
-    df_arrows <- mult * df_arrows
-    df_arrows$var <- rownames(df_arrows)
-    df_arrows$p.val <- fit$vectors$pvals
-    colnames(df_arrows) <- c("x", "y", "var", "p.val")
-    df_arrows <- df_arrows[df_arrows$p.val<=alpha, ]
+    if (has_arrows) {
+      df_arrows <- as.data.frame(scores(fit, "vectors"))
+      mult <- scale_arrow(df_arrows, df_ord[ , c("x", "y")])
+      df_arrows <- mult * df_arrows
+      df_arrows$var <- rownames(df_arrows)
+      df_arrows$p.val <- fit$vectors$pvals
+      colnames(df_arrows) <- c("x", "y", "var", "p.val")
+      df_arrows <- df_arrows[df_arrows$p.val<=alpha, ]
+    }
 
     xlab <- axis.labels[1]
     ylab <- axis.labels[2]
@@ -108,10 +113,12 @@ gg_envfit <- function(ord, env, groups=NA, scaling = 1, choices=c(1,2),
     }
 
     # Add arrows to the base ordination plot.
-    plt <- plt +
-      geom_segment(data=df_arrows, aes(x=0, xend=x, y=0, yend=y),
-                   arrow=arrow(angle=angle, length=unit(len, unit)), color=arrow.col) +
-      geom_text(data=df_arrows, aes(x=x, y=y, label=var), color=arrow.col, hjust="outward")
+    if (has_arrows) {
+      plt <- plt +
+        geom_segment(data=df_arrows, aes(x=0, xend=x, y=0, yend=y),
+                     arrow=arrow(angle=angle, length=unit(len, unit)), color=arrow.col) +
+        geom_text(data=df_arrows, aes(x=x, y=y, label=var), color=arrow.col, hjust="outward")
+    }
 
     # If df_factors is not null and show_factors is TRUE,
     # add factor labels to the plot.
