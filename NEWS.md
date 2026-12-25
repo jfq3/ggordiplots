@@ -1,4 +1,4 @@
-# ggordiplots 0.5.0
+# ggordiplots 0.4.5.9000
 * Resolved issue where gg_envfit(ord, env, scaling = 1) drew arrows and factor centroids that did not match plotted sites.
 * Resolved issue where gg_ordisurf() with choices other than c(1, 2) plotted incorrect contours that still matched choices c(1, 2).
 * Resolved issue where gg_ordiplot() failed when groups is a factor with an unused level.
