@@ -15,11 +15,14 @@ Description: The 'vegan' package includes several functions for adding features
 License: GPL (>= 2)
 Encoding: UTF-8
 LazyData: true
-Depends: R (>= 3.2.0),
+Depends:
+  R (>= 4.1.0)
+Imports:
 	ggplot2 (>= 3.0.0),
-	vegan (>= 2.5-2),
-	glue
-Suggests: formatR,
+	glue,
+	vegan (>= 2.5-2)
+Suggests:
+  formatR,
 	permute,
 	lattice,
   knitr,
