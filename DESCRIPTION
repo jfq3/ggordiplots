@@ -5,6 +5,7 @@ Version: 0.4.5
 Authors@R: c(person("John", "Quensen", email = "quensenj@msu.edu", role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0002-7669-1595")),
            person("Gavin", "Simpson", role = "aut"),
            person("Jari", "Oksanen", role = "aut"))
+           person("Mark", "Colley", role = "ctb")
 Maintainer: John Quensen <quensenj@msu.edu>
 Description: The 'vegan' package includes several functions for adding features
   to ordination plots: ordiarrows(),  ordiellipse(), ordihull(),
