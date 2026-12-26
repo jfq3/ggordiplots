@@ -70,6 +70,7 @@ This behavior is now enabled in gg_envfit() if show_factors is set to TRUE.
 In order for the arrow tips to be labeled with the names of the variables, they must be supplied as a matrix or data frame. If a single variable is supplied as a vector, the arrow tip will be labeled with "1". A way-around is to convert the vector to a data frame with the column named for the variable.
 }
 \examples{
+library(vegan)
 data("varespec")
 data("varechem")
 vare.dist <- vegdist(varespec)

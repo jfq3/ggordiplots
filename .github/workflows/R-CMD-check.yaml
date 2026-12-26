@@ -2,7 +2,7 @@
 # Need help debugging build failures? Start at https://github.com/r-lib/actions#where-to-find-help
 on:
   push:
-    branches: [main, master]
+    branches: [dev, master]
   pull_request:
     branches: [main, master]
   workflow_dispatch: 
@@ -16,7 +16,9 @@ on:
           - macos-devel
         default: all
 
-name: R-CMD-check
+name: R-CMD-check.yaml
+
+permissions: read-all
 
 jobs:
   R-CMD-check:
@@ -41,6 +43,7 @@ jobs:
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
       R_KEEP_PKG_SOURCE: yes
+      
 
     steps:
       - uses: actions/checkout@v7
@@ -53,6 +56,18 @@ jobs:
           http-user-agent: ${{ matrix.config.http-user-agent }}
           use-public-rspm: true
 
+      - name: Install gettext on macOS
+        if: runner.os == 'macOS'
+        run: |
+          brew install gettext
+          prefix=$(brew --prefix gettext)
+          cat > "$RUNNER_TEMP/Makevars" <<EOF
+          CPPFLAGS += -I${prefix}/include
+          LDFLAGS += -L${prefix}/lib
+          EOF
+          echo "R_MAKEVARS_USER=$RUNNER_TEMP/Makevars" >> "$GITHUB_ENV"
+          echo "PKG_CONFIG_PATH=${prefix}/lib/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}" >> "$GITHUB_ENV"
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: any::rcmdcheck
@@ -61,3 +76,4 @@ jobs:
       - uses: r-lib/actions/check-r-package@v2
         with:
           upload-snapshots: true
+          build_args: 'c("--no-manual","--compact-vignettes=gs+qpdf")'

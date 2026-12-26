@@ -15,6 +15,7 @@
 #' @author Jari Oksanen with modifications by Gavin Simpson and John Quensen
 #'
 #' @examples
+#' library(vegan)
 #' data("varespec")
 #' data("varechem")
 #' vare_dist <- vegdist(varespec)

@@ -10,6 +10,7 @@
 #'
 #' @export
 #' @examples
+#' library(vegan)
 #' data("dune")
 #' data("dune.env")
 #' dune_hel <- decostand(dune, method = "hellinger")

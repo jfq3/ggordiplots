@@ -1,10 +1,11 @@
 Package: ggordiplots
 Type: Package
 Title: Make 'ggplot2' Versions of Vegan's Ordiplots
-Version: 0.4.5
+Version: 0.4.5.9000
 Authors@R: c(person("John", "Quensen", email = "quensenj@msu.edu", role = c("aut", "cre", "cph"), comment = c(ORCID = "0000-0002-7669-1595")),
            person("Gavin", "Simpson", role = "aut"),
-           person("Jari", "Oksanen", role = "aut"))
+           person("Jari", "Oksanen", role = "aut"),
+           person("Mark", "Colley", role = "ctb"))
 Maintainer: John Quensen <quensenj@msu.edu>
 Description: The 'vegan' package includes several functions for adding features
   to ordination plots: ordiarrows(),  ordiellipse(), ordihull(),
@@ -14,11 +15,14 @@ Description: The 'vegan' package includes several functions for adding features
 License: GPL (>= 2)
 Encoding: UTF-8
 LazyData: true
-Depends: R (>= 3.2.0),
+Depends:
+  R (>= 4.1.0)
+Imports:
 	ggplot2 (>= 3.0.0),
-	vegan (>= 2.5-2),
-	glue
-Suggests: formatR,
+	glue,
+	vegan (>= 2.5-2)
+Suggests:
+  formatR,
 	permute,
 	lattice,
   knitr,
@@ -27,4 +31,4 @@ Suggests: formatR,
 VignetteBuilder: knitr
 URL: https://github.com/jfq3/ggordiplots
 BugReports: https://github.com/jfq3/ggordiplots/issues
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.1

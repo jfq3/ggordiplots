@@ -35,6 +35,7 @@ scaled to an environmental variable. Result is similar to
 that of BiodiversityR's ordibubble function.
 }
 \examples{
+library(vegan)
 data(dune)
 data(dune.env)
 dune.bray <- vegdist(dune, method = "bray")

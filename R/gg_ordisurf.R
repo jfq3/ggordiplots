@@ -31,6 +31,7 @@
 #' @author Olivia Rata Burge, John Quensen
 #' @references https://oliviarata.wordpress.com/2014/07/17/ordinations-in-ggplot2-v2-ordisurf/'
 #' @examples
+#' library(vegan)
 #' data(varespec)
 #' data(varechem)
 #' vare.dist <- vegdist(varespec)
@@ -39,11 +40,12 @@
 
 gg_ordisurf <- function(ord, env.var, groups=NA, choices=c(1,2), var.label="Level",
                         binwidth, pt.size=3, family = "gaussian", plot=TRUE) {
-  x <- y <- z <- Group <- ..level.. <- NULL
+  x <- y <- z <- Group <- level <- NULL
   groups <- as.factor(groups)
 
   # Extract ordisurf data for plotting
-  ordi <- vegan::ordisurf(ord ~ env.var, family = family, plot=FALSE) # creates the ordisurf object
+  ordi <- vegan::ordisurf(ord ~ env.var, family = family,
+                          choices = choices, plot=FALSE) # creates the ordisurf object
   ordi.grid <- ordi$grid # extracts the ordisurf object
   ordi.data <- expand.grid(x = ordi.grid$x, y = ordi.grid$y) # get x and y
   ordi.data$z <- as.vector(ordi.grid$z) # unravel the matrix for the z scores
@@ -65,7 +67,7 @@ gg_ordisurf <- function(ord, env.var, groups=NA, choices=c(1,2), var.label="Leve
   # Calculate default binwidth
   # Can change the binwidth depending on how many contours you want
   if(missing(binwidth)) {
-    r <- range(env.var)
+    r <- range(env.var, na.rm = TRUE)
     binwidth <- (r[2]-r[1])/15
   } else {
     binwidth = binwidth
@@ -76,14 +78,14 @@ gg_ordisurf <- function(ord, env.var, groups=NA, choices=c(1,2), var.label="Leve
     plt <- ggplot() +
       geom_point(data=df_ord, aes(x=x, y=y), size=pt.size) +
       xlab(xlab) + ylab(ylab) +
-      stat_contour(data=df_surf, aes(x=x, y=y, z=z, color= ..level..), binwidth=binwidth) +
+      stat_contour(data=df_surf, aes(x=x, y=y, z=z, color = after_stat(level)), binwidth=binwidth) +
       labs(color=var.label) +
       coord_fixed(ratio=1)
   } else {
     plt <- ggplot() +
       geom_point(data=df_ord, aes(x=x, y=y, fill=Group), shape=21, color="#00000000", size=pt.size) +
       xlab(xlab) + ylab(ylab) +
-      stat_contour(data=df_surf, aes(x=x, y=y, z=z, color= ..level..), binwidth=binwidth) +
+      stat_contour(data=df_surf, aes(x=x, y=y, z=z, color = after_stat(level)), binwidth=binwidth) +
       labs(color=var.label) +
       coord_fixed(ratio=1)
   }

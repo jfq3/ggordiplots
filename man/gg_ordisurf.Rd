@@ -53,6 +53,7 @@ See the help for stats::family for possible values for family.
 Code for extracting plot data from the ordisurf result was taken from a blog by Oliviea Rata Burge.
 }
 \examples{
+library(vegan)
 data(varespec)
 data(varechem)
 vare.dist <- vegdist(varespec)
