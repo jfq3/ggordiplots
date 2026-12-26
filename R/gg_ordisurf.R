@@ -31,6 +31,7 @@
 #' @author Olivia Rata Burge, John Quensen
 #' @references https://oliviarata.wordpress.com/2014/07/17/ordinations-in-ggplot2-v2-ordisurf/'
 #' @examples
+#' library(vegan)
 #' data(varespec)
 #' data(varechem)
 #' vare.dist <- vegdist(varespec)
@@ -39,7 +40,7 @@
 
 gg_ordisurf <- function(ord, env.var, groups=NA, choices=c(1,2), var.label="Level",
                         binwidth, pt.size=3, family = "gaussian", plot=TRUE) {
-  x <- y <- z <- Group <- ..level.. <- NULL
+  x <- y <- z <- Group <- level <- NULL
   groups <- as.factor(groups)
 
   # Extract ordisurf data for plotting
@@ -77,14 +78,14 @@ gg_ordisurf <- function(ord, env.var, groups=NA, choices=c(1,2), var.label="Leve
     plt <- ggplot() +
       geom_point(data=df_ord, aes(x=x, y=y), size=pt.size) +
       xlab(xlab) + ylab(ylab) +
-      stat_contour(data=df_surf, aes(x=x, y=y, z=z, color= ..level..), binwidth=binwidth) +
+      stat_contour(data=df_surf, aes(x=x, y=y, z=z, color = after_stat(level)), binwidth=binwidth) +
       labs(color=var.label) +
       coord_fixed(ratio=1)
   } else {
     plt <- ggplot() +
       geom_point(data=df_ord, aes(x=x, y=y, fill=Group), shape=21, color="#00000000", size=pt.size) +
       xlab(xlab) + ylab(ylab) +
-      stat_contour(data=df_surf, aes(x=x, y=y, z=z, color= ..level..), binwidth=binwidth) +
+      stat_contour(data=df_surf, aes(x=x, y=y, z=z, color = after_stat(level)), binwidth=binwidth) +
       labs(color=var.label) +
       coord_fixed(ratio=1)
   }
