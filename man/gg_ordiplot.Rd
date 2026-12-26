@@ -57,6 +57,7 @@ spiders. It is patterned after \code{vegan}'s functions \code{ordiellipse},
 \code{ordihull}, and \code{ordispider} and accepts similar parameters.
 }
 \examples{
+library(vegan)
 data("dune")
 data("dune.env")
 dune.hel <- decostand(dune, method = "hellinger")

@@ -34,6 +34,7 @@
 #' @import ggplot2
 #'
 #' @examples
+#' library(vegan)
 #' data("varespec")
 #' data("varechem")
 #' vare.dist <- vegdist(varespec)

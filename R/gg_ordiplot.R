@@ -25,6 +25,7 @@
 #' @importFrom stats aggregate
 #'
 #' @examples
+#' library(vegan)
 #' data("dune")
 #' data("dune.env")
 #' dune.hel <- decostand(dune, method = "hellinger")
