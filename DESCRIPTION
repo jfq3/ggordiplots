@@ -31,4 +31,4 @@ Suggests:
 VignetteBuilder: knitr
 URL: https://github.com/jfq3/ggordiplots
 BugReports: https://github.com/jfq3/ggordiplots/issues
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.1.1
