@@ -66,7 +66,7 @@ gg_ordisurf <- function(ord, env.var, groups=NA, choices=c(1,2), var.label="Leve
   # Calculate default binwidth
   # Can change the binwidth depending on how many contours you want
   if(missing(binwidth)) {
-    r <- range(env.var)
+    r <- range(env.var, na.rm = TRUE)
     binwidth <- (r[2]-r[1])/15
   } else {
     binwidth = binwidth
