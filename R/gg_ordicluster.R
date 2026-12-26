@@ -23,6 +23,7 @@
 #' @importFrom stats weighted.mean
 #' @importFrom stats weights
 #' @examples
+#' library(vegan)
 #' data(dune)
 #' data(dune.env)
 #' dune.bray <- vegdist(dune, method="bray")

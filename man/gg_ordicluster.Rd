@@ -42,6 +42,7 @@ Modeled after the ordicluster function in vegan, this function overlays an ordin
 'treatments' should be a vector of class factor and length equal to the number of samples included in the ordination and cluster; integers are not coerced into factors.
 }
 \examples{
+library(vegan)
 data(dune)
 data(dune.env)
 dune.bray <- vegdist(dune, method="bray")

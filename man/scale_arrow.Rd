@@ -22,6 +22,7 @@ Silently returns a data frame of scaled coordinates for adding arrows to ordinat
 Scales envfit arrows to fit within 75% of ordination plot dimensions.
 }
 \examples{
+library(vegan)
 data("varespec")
 data("varechem")
 vare_dist <- vegdist(varespec)
