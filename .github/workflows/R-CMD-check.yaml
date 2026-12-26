@@ -46,6 +46,15 @@ jobs:
           http-user-agent: ${{ matrix.config.http-user-agent }}
           use-public-rspm: true
 
+      - name: Install gettext on macOS
+        if: runner.os == 'macOS'
+        run: |
+          brew install gettext
+          prefix=$(brew --prefix gettext)
+          echo "CPPFLAGS=-I${prefix}/include${CPPFLAGS:+ ${CPPFLAGS}}" >> "$GITHUB_ENV"
+          echo "LDFLAGS=-L${prefix}/lib${LDFLAGS:+ ${LDFLAGS}}" >> "$GITHUB_ENV"
+          echo "PKG_CONFIG_PATH=${prefix}/lib/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}" >> "$GITHUB_ENV"
+
       - uses: r-lib/actions/setup-r-dependencies@v2
         with:
           extra-packages: any::rcmdcheck
