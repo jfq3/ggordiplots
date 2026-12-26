@@ -5,6 +5,15 @@ on:
     branches: [dev, master]
   pull_request:
   workflow_dispatch:
+    inputs:
+      target:
+        description: Matrix entry to run
+        required: true
+        type: choice
+        options:
+          - all
+          - macos-devel
+        default: all
 
 name: R-CMD-check.yaml
 
@@ -19,16 +28,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        config:
-          - {os: macos-latest,   r: 'release'}
-          - {os: macos-latest,   r: 'oldrel-1'}
-          - {os: macos-latest,   r: 'devel'}
-          - {os: windows-latest, r: 'release'}
-          - {os: windows-latest, r: 'oldrel-1'}
-          - {os: windows-latest, r: 'devel'}
-          - {os: ubuntu-latest,  r: 'devel', http-user-agent: 'release'}
-          - {os: ubuntu-latest,  r: 'release'}
-          - {os: ubuntu-latest,  r: 'oldrel-1'}
+        config: ${{ fromJSON(inputs.target == 'macos-devel' && '[{"os":"macos-latest","r":"devel"}]' || '[{"os":"macos-latest","r":"release"},{"os":"macos-latest","r":"oldrel-1"},{"os":"macos-latest","r":"devel"},{"os":"windows-latest","r":"release"},{"os":"windows-latest","r":"oldrel-1"},{"os":"windows-latest","r":"devel"},{"os":"ubuntu-latest","r":"devel","http-user-agent":"release"},{"os":"ubuntu-latest","r":"release"},{"os":"ubuntu-latest","r":"oldrel-1"}]') }}
 
     env:
       GITHUB_PAT: ${{ secrets.GITHUB_TOKEN }}
@@ -51,8 +51,11 @@ jobs:
         run: |
           brew install gettext
           prefix=$(brew --prefix gettext)
-          echo "CPPFLAGS=-I${prefix}/include${CPPFLAGS:+ ${CPPFLAGS}}" >> "$GITHUB_ENV"
-          echo "LDFLAGS=-L${prefix}/lib${LDFLAGS:+ ${LDFLAGS}}" >> "$GITHUB_ENV"
+          cat > "$RUNNER_TEMP/Makevars" <<EOF
+          CPPFLAGS += -I${prefix}/include
+          LDFLAGS += -L${prefix}/lib
+          EOF
+          echo "R_MAKEVARS_USER=$RUNNER_TEMP/Makevars" >> "$GITHUB_ENV"
           echo "PKG_CONFIG_PATH=${prefix}/lib/pkgconfig${PKG_CONFIG_PATH:+:${PKG_CONFIG_PATH}}" >> "$GITHUB_ENV"
 
       - uses: r-lib/actions/setup-r-dependencies@v2
