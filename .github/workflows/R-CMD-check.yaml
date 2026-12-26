@@ -5,6 +5,16 @@ on:
     branches: [main, master]
   pull_request:
     branches: [main, master]
+  workflow_dispatch: 
+    inputs:
+      target:
+        description: Matrix entry to run
+        required: true
+        type: choice
+        options:
+          - all
+          - macos-devel
+        default: all
 
 name: R-CMD-check
 
